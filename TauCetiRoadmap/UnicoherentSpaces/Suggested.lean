@@ -301,6 +301,96 @@ theorem unicoherentSpace_iff_forall_isPreconnected_inter_of_isOpen [ConnectedSpa
       IsPreconnected V → U ∪ V = univ → IsPreconnected (U ∩ V) := by
   sorry
 
+/-- A connected, locally connected space in which the common frontier of two disjoint open
+preconnected sets is always preconnected is unicoherent (§3.10). -/
+theorem UnicoherentSpace.of_forall_isPreconnected_frontier_of_frontier_eq [ConnectedSpace X]
+    [LocallyConnectedSpace X]
+    (H : ∀ s t : Set X, IsOpen s → IsOpen t → IsPreconnected s → IsPreconnected t →
+      Disjoint s t → frontier s = frontier t → IsPreconnected (frontier s)) :
+    UnicoherentSpace X := by
+  sorry
+
+/-- Unicoherence in terms of disjoint open sets with the same frontier (§3.10). -/
+theorem unicoherentSpace_iff_forall_isPreconnected_frontier_of_frontier_eq [ConnectedSpace X]
+    [LocallyConnectedSpace X] :
+    UnicoherentSpace X ↔ ∀ s t : Set X, IsOpen s → IsOpen t → IsPreconnected s →
+      IsPreconnected t → Disjoint s t → frontier s = frontier t →
+      IsPreconnected (frontier s) := by
+  sorry
+
+/-- Points of two sets with disjoint open neighbourhoods are separated by a closed preconnected
+set disjoint from both sets (§3.11). -/
+theorem _root_.SeparatedNhds.exists_isPreconnected_notMem_connectedComponentIn_compl
+    [UnicoherentSpace X] [LocallyConnectedSpace X] {a b : Set X} (hab : SeparatedNhds a b)
+    {x y : X} (hx : x ∈ a) (hy : y ∈ b) :
+    ∃ k, IsClosed k ∧ IsPreconnected k ∧ Disjoint k (a ∪ b) ∧
+      y ∉ connectedComponentIn kᶜ x := by
+  sorry
+
+/-- The same for disjoint closed sets in a normal space (§3.11). -/
+theorem exists_isPreconnected_disjoint_notMem_connectedComponentIn_compl [UnicoherentSpace X]
+    [LocallyConnectedSpace X] [NormalSpace X] {a b : Set X} (ha : IsClosed a) (hb : IsClosed b)
+    (hab : Disjoint a b) {x y : X} (hx : x ∈ a) (hy : y ∈ b) :
+    ∃ k, IsClosed k ∧ IsPreconnected k ∧ Disjoint k (a ∪ b) ∧
+      y ∉ connectedComponentIn kᶜ x := by
+  sorry
+
+/-- The same for two sets, each disjoint from the closure of the other, in a completely normal
+space (§3.11). -/
+theorem exists_isPreconnected_disjoint_notMem_connectedComponentIn_compl_of_disjoint_closure
+    [UnicoherentSpace X] [LocallyConnectedSpace X] [CompletelyNormalSpace X] {a b : Set X}
+    (hab : Disjoint (closure a) b) (hba : Disjoint a (closure b)) {x y : X} (hx : x ∈ a)
+    (hy : y ∈ b) :
+    ∃ k, IsClosed k ∧ IsPreconnected k ∧ Disjoint k (a ∪ b) ∧
+      y ∉ connectedComponentIn kᶜ x := by
+  sorry
+
+/-- The same for two distinct points of a Hausdorff space (§3.11). -/
+theorem exists_isPreconnected_notMem_connectedComponentIn_compl_of_ne [UnicoherentSpace X]
+    [LocallyConnectedSpace X] [T2Space X] {x y : X} (hxy : x ≠ y) :
+    ∃ k, IsClosed k ∧ IsPreconnected k ∧ x ∉ k ∧ y ∉ k ∧ y ∉ connectedComponentIn kᶜ x := by
+  sorry
+
+/-- The converse: neither local connectedness nor normality is assumed (§3.11). -/
+theorem UnicoherentSpace.of_forall_exists_isPreconnected_notMem_connectedComponentIn_compl
+    [ConnectedSpace X]
+    (H : ∀ a b : Set X, IsClosed a → IsClosed b → Disjoint a b → ∀ x ∈ a, ∀ y ∈ b,
+      ∃ k, IsClosed k ∧ IsPreconnected k ∧ Disjoint k (a ∪ b) ∧
+        y ∉ connectedComponentIn kᶜ x) : UnicoherentSpace X := by
+  sorry
+
+/-- Unicoherence in terms of separation by a connected set, for normal spaces (§3.11). -/
+theorem unicoherentSpace_iff_forall_exists_isPreconnected_notMem_connectedComponentIn_compl
+    [ConnectedSpace X] [LocallyConnectedSpace X] [NormalSpace X] :
+    UnicoherentSpace X ↔ ∀ a b : Set X, IsClosed a → IsClosed b → Disjoint a b → ∀ x ∈ a,
+      ∀ y ∈ b, ∃ k, IsClosed k ∧ IsPreconnected k ∧ Disjoint k (a ∪ b) ∧
+        y ∉ connectedComponentIn kᶜ x := by
+  sorry
+
+/-- A component of a closed set meets the frontier of a component of its complement in a
+preconnected set (§3.12). -/
+theorem isPreconnected_connectedComponentIn_inter_frontier [UnicoherentSpace X]
+    [LocallyConnectedSpace X] (hs : IsClosed s) (z x : X) :
+    IsPreconnected (connectedComponentIn s z ∩ frontier (connectedComponentIn sᶜ x)) := by
+  sorry
+
+/-- The components of the frontier of a complementary component (§3.12). -/
+theorem connectedComponentIn_frontier_connectedComponentIn_compl [UnicoherentSpace X]
+    [LocallyConnectedSpace X] (hs : IsClosed s) {z x : X}
+    (hz : z ∈ frontier (connectedComponentIn sᶜ x)) :
+    connectedComponentIn (frontier (connectedComponentIn sᶜ x)) z =
+      connectedComponentIn s z ∩ frontier (connectedComponentIn sᶜ x) := by
+  sorry
+
+/-- The frontier of a component of the complement of a closed set `s` has at most as many
+components as `s` (§3.12). -/
+theorem mk_connectedComponentIn_frontier_le [UnicoherentSpace X] [LocallyConnectedSpace X]
+    (hs : IsClosed s) (x : X) :
+    Cardinal.mk ((fun z ↦ connectedComponentIn (frontier (connectedComponentIn sᶜ x)) z) ''
+        frontier (connectedComponentIn sᶜ x)) ≤
+      Cardinal.mk ((fun z ↦ connectedComponentIn s z) '' s) := by
+  sorry
+
 /-! ## Layer 4: maps -/
 
 /-- The image of a unicoherent space under a continuous closed surjection with connected fibres

@@ -38,10 +38,17 @@ closed sets separating two points is connected.
 The definition can be given with open sets: a connected, locally connected space is unicoherent if
 and only if two open connected sets covering it always have a connected intersection (Stone). In a
 unicoherent, locally connected space, two open connected sets which meet and have disjoint
-frontiers have a connected intersection. Two theorems on unions close the list: a space covered by
-two closed, or two open, unicoherent locally connected subspaces with a connected intersection is
-unicoherent, and so is a locally connected space covered by a nonempty directed family of open
-unicoherent subspaces.
+frontiers have a connected intersection. Two more properties characterise
+unicoherence: for connected, locally connected spaces, that two disjoint open connected sets with
+the same frontier have a connected frontier; for connected, locally connected normal spaces, that
+every point of one of two disjoint closed sets is separated from every point of the other by a
+closed connected set disjoint from both. In a unicoherent, locally connected space, a component of a
+closed set and the frontier of a component of its complement have a connected intersection, if they
+meet.
+
+Two theorems on unions close the list: a space covered by two closed, or two open, unicoherent
+locally connected subspaces with a connected intersection is unicoherent, and so is a locally
+connected space covered by a nonempty directed family of open unicoherent subspaces.
 
 It builds on Mathlib's connectedness, covering maps and simply connected spaces, and on Tau
 Ceti's lemmas about frontiers of connected components. Tau Ceti's plane separation theory has
@@ -52,9 +59,10 @@ restated.
 
 Layer 0 is the definition and its basic forms. Layer 1 is the criteria, the theorem on simply
 connected spaces, and the examples. Layer 2 is the theorems on frontiers. Layer 3 is the
-Phragmén–Brouwer property, its converse, separation by a component and the definition with open
-sets. Layer 4 is images under closed monotone maps. Layer 5 is continuous logarithms, with
-products, retracts, spheres and unions.
+Phragmén–Brouwer property, its converse, separation by a component, the definition with open
+sets, disjoint open sets with the same frontier, separation of two sets by a connected set, and the
+components of a complementary frontier. Layer 4 is images under closed monotone maps.
+Layer 5 is continuous logarithms, with products, retracts, spheres and unions.
 
 ## Conventions
 
@@ -64,9 +72,11 @@ products, retracts, spheres and unions.
 - "Component" means `connectedComponentIn`. The component of `x` in `sᶜ` is empty when `x ∈ s`,
   and the statements of Layer 2 with conclusion `IsPreconnected` hold in that case as well; those
   with conclusion `IsConnected` assume `x ∉ s`.
-- Hypotheses are those of the statements below and no more. No Hausdorff or compactness assumption
+- Hypotheses are those of the statements below and no more. No compactness assumption
   appears anywhere. Normality appears only where a circle-valued or open-set separation of two
-  closed sets is built: §1.5, the second statement of §3.5, and the equivalence of §5.3.
+  closed sets is built: §1.5, the second statement of §3.5, two statements of §3.11, and the
+  equivalence of §5.3. One corollary in §3.11 assumes complete normality and another
+  the Hausdorff property.
 - Theorems about `IsPreconnected` and `IsConnected` sets are stated in those namespaces, for dot
   notation.
 
@@ -248,8 +258,8 @@ preconnected for some `x ∉ s`. Proof: §2.5 with `t = univ`, then §2.2.
 
 ## Layer 3: separation
 
-**Hypotheses.** §§3.1–3.4 and §§3.6–3.8 assume a unicoherent, locally connected space; §3.5 and
-§3.9 state their own hypotheses.
+**Hypotheses.** §§3.1–3.4, §§3.6–3.8 and §3.12 assume a unicoherent, locally connected space;
+§3.5 and §§3.9–3.11 state their own hypotheses.
 
 ### 3.1 The Phragmén–Brouwer property
 Prove `mem_connectedComponentIn_compl_union`: let `a`, `b` be disjoint closed sets and `x`, `y`
@@ -392,6 +402,78 @@ so `y` is in the component of `x` in `(a ∪ b)ᶜ`. Then §3.5 gives unicoheren
 
 *Needs:* §2.1 (also for the frontier inclusion and the nonempty frontier), §3.3, §3.5; Tau Ceti
 `IsPreconnected.subset_of_disjoint_frontier`.
+
+### 3.10 Disjoint open sets with the same frontier
+Prove `UnicoherentSpace.of_forall_isPreconnected_frontier_of_frontier_eq`: let `X` be connected and
+locally connected, and suppose that `frontier s` is preconnected whenever `s`, `t` are disjoint open
+preconnected sets with `frontier s = frontier t`. Then `X` is unicoherent. With §3.4 this is the
+equivalence `unicoherentSpace_iff_forall_isPreconnected_frontier_of_frontier_eq`.
+
+Proof. By §3.5 it is enough to prove the property of §3.1. Suppose it fails for `a`, `b`, `x`, `y`.
+As in the proof of §3.1, let `u` be the component of `x` in `(a ∪ b)ᶜ` and `v` the component of `y`
+in `(closure u)ᶜ`; then `v` is open, `x ∉ v` and `frontier v ⊆ frontier u ⊆ a ∪ b`. Let `w` be the
+component of `x` in `(frontier v)ᶜ`. It is open and disjoint from `v`, and
+`frontier w ⊆ frontier v`. It contains `u`, so `frontier v ⊆ closure w`, and `w` misses
+`frontier v`; hence `frontier w = frontier v`. By hypothesis this set is preconnected, so it lies in
+`a` or in `b`, and the proof ends as in §3.1.
+
+*Needs:* §2.1 (the frontier inclusion), §3.4, §3.5; Mathlib
+`IsPreconnected.subset_of_closure_inter_subset`.
+
+### 3.11 Separation of two sets by a connected set
+Prove `SeparatedNhds.exists_isPreconnected_notMem_connectedComponentIn_compl`: in a unicoherent,
+locally connected space let `a`, `b` have disjoint open neighbourhoods, `x ∈ a` and `y ∈ b`. Then
+there is a closed preconnected set `k`, disjoint from `a ∪ b`, such that `y` is not in the component
+of `x` in `kᶜ`. Proof: for disjoint open `u ⊇ a`, `v ⊇ b`, the closed set `frontier v` misses
+`a ∪ b` and separates `x` from `y`; apply §3.6 to it.
+
+Deduce three forms, for unicoherent, locally connected spaces:
+`exists_isPreconnected_disjoint_notMem_connectedComponentIn_compl`, for disjoint closed sets in a
+normal space;
+`exists_isPreconnected_disjoint_notMem_connectedComponentIn_compl_of_disjoint_closure`, for two
+sets, each disjoint from the closure of the other, in a completely normal space; and
+`exists_isPreconnected_notMem_connectedComponentIn_compl_of_ne`, for two distinct points of a
+Hausdorff space.
+
+Prove the converse
+`UnicoherentSpace.of_forall_exists_isPreconnected_notMem_connectedComponentIn_compl`: a connected
+space in which, for disjoint closed `a`, `b`, every `x ∈ a` and `y ∈ b` are separated in this way is
+unicoherent. Neither local connectedness nor normality is assumed. Proof: let `s`, `t` be closed and
+preconnected, covering the space, with `s ∩ t` the union of disjoint closed sets `c ∋ x`, `d ∋ y`,
+and let `k` separate `x` from `y` off `c ∪ d`. The closed sets `k ∩ s` and `k ∩ t` are disjoint and
+cover `k`, so `k` misses `t` or misses `s`; but `s` and `t` both join `x` to `y`. For connected,
+locally connected, normal spaces this gives the equivalence
+`unicoherentSpace_iff_forall_exists_isPreconnected_notMem_connectedComponentIn_compl`.
+
+*Needs:* §0.4, §3.6; Mathlib `SeparatedNhds`, `normal_separation`, `CompletelyNormalSpace`,
+`t2_separation`, `IsPreconnected.subset_of_closure_inter_subset`.
+
+**Checks.** An infinite set with the cofinite topology (Mathlib `CofiniteTopology`) is `T₁`,
+unicoherent and locally connected, since its nonempty open sets are connected and two proper closed
+sets do not cover it. For the same reason no closed set separates two points while containing
+neither. So the hypothesis of disjoint neighbourhoods cannot be dropped, nor can normality.
+
+### 3.12 Components of a closed set and of a complementary frontier
+Prove `isPreconnected_connectedComponentIn_inter_frontier`: if `s` is closed, `c` is a component of
+`s` and `d` a component of `sᶜ`, then `c ∩ frontier d` is preconnected. For `s` preconnected and
+closed this is §2.3.
+
+Proof. Let `z ∈ c ∩ frontier d` and let `e` be the component of `z` in `dᶜ`. By §2.1 and §2.2,
+`frontier e` is preconnected; it lies in `frontier d ⊆ s`. A point of `c ∩ frontier d` is in `e`,
+because `c ⊆ s ⊆ dᶜ`, and is a limit of points of `d`, so it is in `frontier e`. Thus
+`c ∩ frontier d ⊆ frontier e`. In particular `z ∈ frontier e`, so `frontier e ⊆ c`, and the two sets
+are equal.
+
+Deduce `connectedComponentIn_frontier_connectedComponentIn_compl`: for `z ∈ frontier d`, the
+component of `z` in `frontier d` is `c ∩ frontier d`, with `c` the component of `z` in `s`; and
+`mk_connectedComponentIn_frontier_le`: `frontier d` has at most as many components as `s`, as an
+inequality of cardinals.
+
+*Needs:* §2.1 (also for the frontier inclusion), §2.2; Mathlib `Cardinal.mk_image_le`.
+
+**Checks.** For `s` a circle in `ℂ` and `d` the bounded component of `sᶜ`, all three sets `s`, `c`
+and `frontier d` are the circle. For `s` the union of two concentric circles and `d` the annulus
+between them, `frontier d = s` has two components, so the bound is attained.
 
 ## Layer 4: maps
 
@@ -540,7 +622,9 @@ non-example of the circle, Eilenberg's criterion, the two lemmas on complements 
 of non-separating closed sets (§3.2), the open-cover form, disjoint sets with nested frontiers
 (§3.4), separation by a component, irreducible separators (§3.7), open sets with disjoint frontiers
 (§3.8), the definition with open sets and the lemma on the union of a preconnected set with a
-component of its complement (§3.9), closed monotone images, the cocycle theorem (§5.2), the gluing
+component of its complement (§3.9), disjoint open sets with the same frontier (§3.10), separation of
+two sets by a connected set with its converse (§3.11), the components of a closed set and of a
+complementary frontier (§3.12), closed monotone images, the cocycle theorem (§5.2), the gluing
 theorem
 (§5.3), the continuous logarithm on the circle minus a point (§5.3), continuous logarithms of
 circle-valued maps on unicoherent locally connected spaces, and unicoherence of products, retracts,
@@ -575,7 +659,8 @@ no target here is stated with `HasContinuousLogOn`.
 `Complex.continuousAt_arg`, `Circle.exp_arg`, `ChartedSpace.locallyPathConnectedSpace`,
 `nonempty_frontier_iff`, `IsPreconnected.subset_of_closure_inter_subset`, `IsPreconnected.constant`,
 `Minimal`, `Directed`, `Topology.IsInducing.continuousOn_image_iff`,
-`Topology.IsOpenEmbedding.locallyConnectedSpace`.
+`Topology.IsOpenEmbedding.locallyConnectedSpace`, `SeparatedNhds`, `CompletelyNormalSpace`,
+`t2_separation`, `CofiniteTopology`, `Cardinal.mk_image_le`.
 
 ### From Tau Ceti
 `TauCeti.Topology.ConnectedComponents`:
@@ -619,6 +704,14 @@ no target here is stated with `HasContinuousLogOn`.
   unicoherence of the frontier property, the Phragmén–Brouwer property and separation by a
   component, for normal spaces, to K. Kuratowski, *Une caractérisation topologique de la surface de
   la sphère*, Fund. Math. 13 (1929), 307–318.
+- R. L. Wilder, *Topology of Manifolds*, Amer. Math. Soc. Colloq. Publ. 32, 1949 (1963 edition),
+  Chapter II, §4 (pp. 47–51). For connected, locally connected spaces whose points are closed (a
+  standing assumption, stated in §3 there); no separation axiom is needed for the statements here
+  except where they name one. Properties I, I′, II and III there are §3.1, §3.2, the property of
+  §2.5 and §0.1; Theorems 4.2–4.4 prove them and Property IV equivalent. Property IV, with Theorem
+  4.4, is §3.10. Property V is that of §3.11, with Theorem 4.5 (the converse, proved here without
+  local connectedness), Theorem 4.7 (normal spaces) and Theorem 4.10 (completely normal spaces,
+  Property V′). Theorem 4.13 is §3.12.
 - S. Eilenberg, *Transformations continues en circonférence et la topologie du plan*, Fund. Math. 26
   (1936), 61–112, Part I. For metric spaces. Théorème 2 is §1.5, with the same proof. Théorème 3 is
   the equivalence of §5.3 (connected, locally connected spaces). Théorème 5 is the product theorem
@@ -643,8 +736,8 @@ no target here is stated with `HasContinuousLogOn`.
   every map to the circle has a continuous logarithm ("Borsukian") the first of these sections also
   has, for subsets of Euclidean space, analogues of §5.4, §5.6 and §5.7 (`Borsukian_retraction_gen`,
   `Borsukian_sphere`, `Borsukian_open_Un`, `Borsukian_closed_Un`). These lemmas do not cover the
-  converses (§2.5, §3.5, §3.9, and the converse of §1.5 in §5.3), the cocycle results (§1.1, §5.1,
-  §5.2), products (§5.5) or directed unions (§5.8).
+  converses (§2.5, §3.5, §3.10, and the converse of §1.5 in §5.3), §3.9, §3.11, §3.12, the
+  cocycle results (§1.1, §5.1, §5.2), products (§5.5) or directed unions (§5.8).
 - Other Lean developments, independent of this roadmap. `google-deepmind/formal-papers` (Apache
   2.0), `PaperLib/Topology/Connected/Unicoherent.lean`: `TopologicalSpace.IsUnicoherentSpace`, the
   definition of §0.1 as a predicate; `Homeomorph.isUnicoherentSpace_iff` (§0.3);
