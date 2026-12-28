@@ -133,6 +133,9 @@ with low priority.
 *Needs:* §1.1; Mathlib `SimplyConnectedSpace`, `LocallyPathConnectedSpace`, `FiberBundleCore`,
 `IsCoveringMap.existsUnique_continuousMap_lifts`.
 
+**Checks.** `UnicoherentSpace X` is found by instance search for a `ContractibleSpace X` that is a
+`LocallyPathConnectedSpace X`, since Mathlib has the instance from contractible to simply connected.
+
 ### 1.3 Convex sets
 Prove `Convex.unicoherentSpace`: a nonempty convex set in a locally convex real topological vector
 space is unicoherent, as a subtype.
@@ -562,7 +565,8 @@ no target here is stated with `HasContinuousLogOn`.
 
 ### From Mathlib
 `ConnectedSpace`, `IsPreconnected`, `IsConnected`, `connectedComponentIn`,
-`LocallyConnectedSpace`, `SimplyConnectedSpace`, `LocallyPathConnectedSpace`, `FiberBundleCore`,
+`LocallyConnectedSpace`, `ContractibleSpace`, `SimplyConnectedSpace`,
+`SimplyConnectedSpace.ofContractible`, `LocallyPathConnectedSpace`, `FiberBundleCore`,
 `IsCoveringMap`, `IsCoveringMap.existsUnique_continuousMap_lifts`, `Convex.contractibleSpace`,
 `Convex.locallyPathConnectedSpace`, `Circle.exp`,
 `isPreconnected_iff_subset_of_fully_disjoint_closed`, `isPreconnected_closed_iff`,
