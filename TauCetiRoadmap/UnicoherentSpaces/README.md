@@ -219,10 +219,10 @@ Proof. Let `a` be `h` together with the components of `sᶜ` whose frontier lies
 complement is open: a point of `s \ h` has a connected open neighbourhood `N` missing `h`, and a
 component `W` of the first kind meeting `N` would give a point of `N ∩ frontier W ⊆ h`; a point
 of a component of the other kind has that component as a neighbourhood. If `s` is nonempty,
-the frontier of a component is nonempty (§2.1), so no component is of both kinds. If `s` is empty,
-take `a = univ` and `b = ∅`.
+the frontier of a component is nonempty (Mathlib `nonempty_frontier_iff`), so no component is of
+both kinds. If `s` is empty, take `a = univ` and `b = ∅`.
 
-*Needs:* §2.1 (the nonempty frontier); Mathlib `IsPreconnected.subset_of_closure_inter_subset`.
+*Needs:* Mathlib `nonempty_frontier_iff`, `IsPreconnected.subset_of_closure_inter_subset`.
 
 ### 2.5 The converse of the frontier theorem
 Prove `UnicoherentSpace.of_forall_isPreconnected_frontier`: a connected, locally connected space in
@@ -641,14 +641,10 @@ no target here is stated with `HasContinuousLogOn`.
   `Borsukian_sphere`, `Borsukian_open_Un`, `Borsukian_closed_Un`). These lemmas do not cover the
   converses (§2.5, §3.5, §3.9, and the converse of §1.5 in §5.3), the cocycle results (§1.1, §5.1,
   §5.2), products (§5.5) or directed unions (§5.8).
-- Other Lean developments, found after this roadmap was written; it was written independently of
-  them and nothing here is taken from them. `google-deepmind/formal-papers` (Apache 2.0),
-  `PaperLib/Topology/Connected/Unicoherent.lean`: `TopologicalSpace.IsUnicoherentSpace`, the
+- Other Lean developments, independent of this roadmap. `google-deepmind/formal-papers` (Apache
+  2.0), `PaperLib/Topology/Connected/Unicoherent.lean`: `TopologicalSpace.IsUnicoherentSpace`, the
   definition of §0.1 as a predicate; `Homeomorph.isUnicoherentSpace_iff` (§0.3);
   `IsUnicoherentSpace.of_isClosedMonotoneSurjection` (§4.1); `isUnicoherentSpace_real` (a Check of
   §1.3, there for conditionally complete linear orders); `not_isUnicoherentSpace_circle` (§1.4).
   `DRMacIver/topology-by-example` (Apache 2.0) defines unicoherence for continua only; its
-  `isUnicoherent_of_lifts` is §1.5 for continua. A keyword search of both found none of the frontier
-  theorems of Layer 2, the separation theorems of Layer 3 or the cocycle results of Layer 5. An
-  implementer should check both again before starting, and coordinate with their authors on §0.1,
-  §0.3, §1.4 and §4.1.
+  `isUnicoherent_of_lifts` is §1.5 for continua.
