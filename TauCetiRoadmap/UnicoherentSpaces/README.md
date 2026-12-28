@@ -719,8 +719,20 @@ no target here is stated with `HasContinuousLogOn`.
   of `A` and of `B`, joined when they meet. Two open sets covering the space have disjoint
   frontiers, so for them the graph is a tree when it is finite. Stone credits the equivalence with
   unicoherence of the frontier property, the Phragmén–Brouwer property and separation by a
-  component, for normal spaces, to K. Kuratowski, *Une caractérisation topologique de la surface de
-  la sphère*, Fund. Math. 13 (1929), 307–318.
+  component, for normal spaces, to Kuratowski's paper of 1929 (next entry), which states them for
+  locally connected metric continua; the more general hypotheses are in his paper of 1926.
+- K. Kuratowski, *Sur les continus de Jordan et le théorème de M. Brouwer*, Fund. Math. 8 (1926),
+  137–150, §3. The equivalence of §0.1, the property of §2.3 and §2.5, and the separation property of
+  §3.11, for locally connected continua; p. 149 lists what the proof uses, namely connectedness, local
+  connectedness and disjoint open neighbourhoods of disjoint closed sets. The remark on p. 148 has the
+  circle with a spiral of the Checks of §3.1, as a unicoherent continuum. *Une caractérisation
+  topologique de la surface de la sphère*, Fund. Math. 13 (1929), 307–318, §1 (pp. 308–310), adds, for
+  locally connected metric continua, the equivalence with the Phragmén–Brouwer property (§3.1) and
+  with the connectedness of irreducible separators (§3.7).
+- E. R. van Kampen, *On some characterizations of 2-dimensional manifolds*, Duke Math. J. 1 (1935),
+  74–93, Theorem VIII (p. 88). For connected, locally connected, locally compact separable metric
+  spaces: the equivalence of §0.1, the property of §2.3, the Phragmén–Brouwer property (§3.1, §3.2)
+  and the separation property of §3.11.
 - R. L. Wilder, *Topology of Manifolds*, Amer. Math. Soc. Colloq. Publ. 32, 1949 (1963 edition),
   Chapter II, §4 (pp. 47–51). For connected, locally connected spaces whose points are closed (a
   standing assumption, stated in §3 there); no separation axiom is needed for the statements here
@@ -729,6 +741,16 @@ no target here is stated with `HasContinuousLogOn`.
   4.4, is §3.10. Property V is that of §3.11, with Theorem 4.5 (the converse, proved here without
   local connectedness), Theorem 4.7 (normal spaces) and Theorem 4.10 (completely normal spaces,
   Property V′). Theorem 4.13 is §3.12.
+- J. H. V. Hunt, *The Phragmén–Brouwer theorem for separated sets*, Bol. Soc. Mat. Mexicana 19
+  (1974), 26–35. For connected, locally connected spaces with no separation axiom: unicoherence is
+  equivalent to the property of §3.1 for any two separated sets, not only disjoint closed ones
+  (Theorem, p. 26). The Corollary (p. 33) is a characterisation that contains both §0.1 and the
+  definition with open sets of §3.9.
+- R. F. Dickman, *A proof of a conjecture of A. H. Stone*, Proc. Amer. Math. Soc. 80 (1980),
+  177–180. A connected, locally connected, perfectly normal space is unicoherent if and only if any
+  two disjoint nonempty closed connected sets are separated by a closed connected set; compare
+  §3.11, where the closed sets need not be connected. The Corollary (pp. 179–180) lists nine
+  equivalent properties.
 - S. Eilenberg, *Transformations continues en circonférence et la topologie du plan*, Fund. Math. 26
   (1936), 61–112, Part I. For metric spaces. Théorème 2 is §1.5, with the same proof. Théorème 3 is
   the equivalence of §5.3 (connected, locally connected spaces). Théorème 5 is the product theorem
