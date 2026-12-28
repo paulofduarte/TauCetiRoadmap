@@ -275,6 +275,14 @@ in `a ∪ b`. Since `y ∉ u` and `y ∉ a ∪ b`, and `closure u = u ∪ fronti
 
 *Needs:* §2.1 (the frontier inclusion), §2.3.
 
+**Checks.** Local connectedness cannot be dropped, even for compact metrizable spaces. In
+`ℝ × Circle` take the circle `{0} × Circle` and the ray of points `(r, exp (1/r))`, `0 < r ≤ 1`,
+which spirals onto it. A closed connected subset lies in the circle or is the part of the space over
+an interval, so the space is unicoherent. Let `a` and `b` be the closed sets where the imaginary
+part of the second coordinate is at least `1/2` and at most `-1/2`. The points `(0, 1)` and
+`(0, -1)` are joined off `a` by the lower half of the circle and off `b` by the upper half. They are
+not joined off `a ∪ b`, where the real part of the second coordinate does not vanish.
+
 ### 3.2 Unions of non-separating closed sets
 Prove `IsPreconnected.compl_union`: if `a`, `b` are disjoint closed sets and `aᶜ`, `bᶜ` are
 preconnected, then `(a ∪ b)ᶜ` is preconnected.
@@ -314,6 +322,15 @@ with the property of §3.1 is unicoherent. Proof: if `s ∩ t` is the union of d
 second, but the complement of their union is `u ∪ v`. Local connectedness is not used.
 
 *Needs:* §0.4; Mathlib `normal_separation`.
+
+**Checks.** For a connected space which is neither locally connected nor normal the converse can
+fail. Take points `p`, `q`, `v` and `u n` for `n : ℕ`, where a set is open if, when it contains `p`,
+it contains `v` and every `u n`, and, when it contains `q`, it contains `v` and all but finitely
+many `u n`. The sets `{v}ᶜ` and `{p, q, v}` are closed, connected and cover the space, and they meet
+in `{p, q}`, which is not connected. The property of §3.1 holds: of two disjoint nonempty closed
+sets `a`, `b`, one contains `p` and the other `q`, and then no two distinct points lie both in one
+component of `aᶜ` and in one component of `bᶜ`. This space is not `T₁`. Its product set with `ℕ`,
+with the coarsest `T₁` topology for which the projection is continuous, is a `T₁` example.
 
 ### 3.6 Separation by a component
 Prove `exists_isPreconnected_notMem_connectedComponentIn_compl`: if a closed set `s` separates `x`
