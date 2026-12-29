@@ -78,13 +78,46 @@ theorem UnicoherentSpace.of_forall_not_disjoint [ConnectedSpace X]
 
 /-! ## Layer 1: criteria and examples -/
 
-/-- The cocycle criterion (§1.1): a connected space in which every `ZMod 2`-valued cocycle of
-a cover by two open sets is a coboundary is unicoherent. -/
-theorem UnicoherentSpace.of_forall_exists_continuousOn_eq_add [ConnectedSpace X]
-    (h : ∀ U V : Set X, IsOpen U → IsOpen V → U ∪ V = univ → ∀ g : X → ZMod 2,
-      ContinuousOn g (U ∩ V) → ∃ a b : X → ZMod 2, ContinuousOn a U ∧ ContinuousOn b V ∧
+/-- The cocycle criterion (§1.1): a connected space in which every `A`-valued cocycle of a cover by
+two open sets is a coboundary is unicoherent, for example with `A = ZMod 2`. -/
+theorem UnicoherentSpace.of_forall_exists_continuousOn_eq_add {A : Type*} [Add A]
+    [IsLeftCancelAdd A] [TopologicalSpace A] [ContinuousConstVAdd Aᵃᵒᵖ A]
+    [TotallyDisconnectedSpace A] [Nontrivial A] [ConnectedSpace X]
+    (h : ∀ U V : Set X, IsOpen U → IsOpen V → U ∪ V = univ → ∀ g : X → A,
+      ContinuousOn g (U ∩ V) → ∃ a b : X → A, ContinuousOn a U ∧ ContinuousOn b V ∧
         ∀ x ∈ U ∩ V, b x = a x + g x) :
     UnicoherentSpace X := by
+  sorry
+
+/-- The cocycle criterion for locally connected spaces, without continuity of the translations
+(§1.1). -/
+theorem UnicoherentSpace.of_forall_exists_continuousOn_eq_add_of_locallyConnectedSpace
+    {A : Type*} [Add A] [IsLeftCancelAdd A] [TopologicalSpace A] [TotallyDisconnectedSpace A]
+    [Nontrivial A] [ConnectedSpace X] [LocallyConnectedSpace X]
+    (h : ∀ U V : Set X, IsOpen U → IsOpen V → U ∪ V = univ → ∀ g : X → A,
+      ContinuousOn g (U ∩ V) → ∃ a b : X → A, ContinuousOn a U ∧ ContinuousOn b V ∧
+        ∀ x ∈ U ∩ V, b x = a x + g x) :
+    UnicoherentSpace X := by
+  sorry
+
+/-- The cocycle criterion for normal spaces, without continuity of the translations (§1.1). -/
+theorem UnicoherentSpace.of_forall_exists_continuousOn_eq_add_of_normalSpace
+    {A : Type*} [Add A] [IsLeftCancelAdd A] [TopologicalSpace A] [TotallyDisconnectedSpace A]
+    [Nontrivial A] [ConnectedSpace X] [NormalSpace X]
+    (h : ∀ U V : Set X, IsOpen U → IsOpen V → U ∪ V = univ → ∀ g : X → A,
+      ContinuousOn g (U ∩ V) → ∃ a b : X → A, ContinuousOn a U ∧ ContinuousOn b V ∧
+        ∀ x ∈ U ∩ V, b x = a x + g x) :
+    UnicoherentSpace X := by
+  sorry
+
+/-- Without continuity of the translations the cocycle criterion fails in general (§1.1). -/
+theorem exists_not_unicoherentSpace_forall_exists_continuousOn_eq_add :
+    ∃ (X A : Type) (_ : TopologicalSpace X) (_ : ConnectedSpace X) (_ : TopologicalSpace A)
+      (_ : CompactSpace A) (_ : T2Space A) (_ : TotallyDisconnectedSpace A) (_ : Nontrivial A)
+      (_ : Add A) (_ : IsLeftCancelAdd A), ¬ UnicoherentSpace X ∧
+        ∀ U V : Set X, IsOpen U → IsOpen V → U ∪ V = univ → ∀ g : X → A,
+          ContinuousOn g (U ∩ V) → ∃ a b : X → A, ContinuousOn a U ∧ ContinuousOn b V ∧
+            ∀ x ∈ U ∩ V, b x = a x + g x := by
   sorry
 
 /-- On a simply connected, locally path-connected space every two-set `ZMod 2` cocycle is a

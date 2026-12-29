@@ -72,11 +72,11 @@ Layer 5 is continuous logarithms, with products, retracts, spheres and unions.
 - "Component" means `connectedComponentIn`. The component of `x` in `sᶜ` is empty when `x ∈ s`,
   and the statements of Layer 2 with conclusion `IsPreconnected` hold in that case as well; those
   with conclusion `IsConnected` assume `x ∉ s`.
-- Hypotheses are those of the statements below and no more. No compactness assumption
-  appears anywhere. Normality appears only where a circle-valued or open-set separation of two
-  closed sets is built: §1.5, the second statement of §3.5, two statements of §3.11, and the
-  equivalence of §5.3. One corollary in §3.11 assumes complete normality and another
-  the Hausdorff property.
+- Hypotheses are those of the statements below and no more. No compactness assumption appears
+  anywhere. Normality appears only where a circle-valued or open-set separation of two closed sets
+  is built: the last form of the criterion in §1.1, §1.5, the second statement of §3.5, two
+  statements of §3.11, and the equivalence of §5.3. One corollary in §3.11 assumes complete
+  normality and another the Hausdorff property.
 - Theorems about `IsPreconnected` and `IsConnected` sets are stated in those namespaces, for dot
   notation.
 
@@ -130,7 +130,40 @@ the hypothesis, the function equal to `a` off `D` and to `b` on `D` is continuou
 function equal to `a` off `D` and to `b + 1` on `D` is continuous on `t`. Each is constant on its
 preconnected set. Comparing the values at a point of `C` and at a point of `D` gives `0 = 1`.
 
-*Needs:* §0.1, §0.4.
+State it for general coefficients. In place of `ZMod 2` take any nontrivial, totally disconnected
+space `A` with a left-cancellative addition whose right translations `· + m` are continuous; `g`
+then takes two distinct values `k`, `l` of `A`, and the same proof gives `k = l`. Prove also two
+forms without continuity of the translations:
+
+- `UnicoherentSpace.of_forall_exists_continuousOn_eq_add_of_locallyConnectedSpace`, for `X` locally
+  connected: a continuous function from an open subset of `X` to `A` is locally constant, so its
+  translates are continuous.
+- `UnicoherentSpace.of_forall_exists_continuousOn_eq_add_of_normalSpace`, for `X` normal: take
+  disjoint open `M ⊇ C` and `N ⊇ D`, and `U = (t \ (M ∪ N))ᶜ`, `V = (s \ (M ∪ N))ᶜ`. They cover
+  `X`, `U ∩ V ⊆ M ∪ N`, `s ⊆ U` and `t ⊆ V`. For `g` equal to `k` on `M` and to `l` on `N`, the
+  function `a` is constant on `s` and `b` is constant on `t`, so `k = l`.
+
+Prove `exists_not_unicoherentSpace_forall_exists_continuousOn_eq_add`: without continuity of the
+translations the criterion fails for some connected `X`, even for `A` compact and Hausdorff.
+
+Proof. Let `X` consist of two points `p₀`, `p₁` and two sequences. A set is open if, for each `pᵢ`
+in it, it contains the whole sequence `i` and, along a fixed nonprincipal ultrafilter, almost all of
+the other sequence. Each sequence together with both points is closed and connected; the two sets
+cover `X` and meet in `{p₀, p₁}`, which is not connected. Let `A = ℕ ∪ {∞}` be the one-point
+compactification, with `∞ + m = m` and `n + m = σₙ m` for `n : ℕ`, where the permutations `σₙ` of
+`A` are chosen so that for all `m`, `r` in `A` infinitely many `n` have `σₙ m = r`. Let `U`, `V` be
+open and `g` continuous on `U ∩ V`.
+
+- If `U` contains both points, then `U = X`; take `a = ∞` and `b = g`.
+- If `U` contains neither, its points are isolated; take `b = ∞` and solve `a + g = ∞` pointwise.
+- If `U` contains only `pⱼ`, let `i ≠ j` and let `r` be the limit of `g` on the sequence `j` along
+  the ultrafilter. At `pⱼ` and on the sequence `j` take `a = ∞`, and take `b = g` on that sequence.
+  At both points and on the sequence `i` take `b = r`, and on the sequence `i` choose `a` with
+  `a + g = r` and `a → ∞`. If `pⱼ ∈ V`, then `g` is constant on the sequence `j` with value `g pⱼ`,
+  so `r = g pⱼ` and `b` is continuous at `pⱼ`.
+
+*Needs:* §0.1, §0.4; Mathlib `ContinuousConstVAdd`, `normal_separation`, `OnePoint`,
+`Filter.hyperfilter`.
 
 ### 1.2 Simply connected spaces
 Prove `exists_continuousOn_eq_add_of_simplyConnectedSpace`: a simply connected, locally
@@ -632,7 +665,8 @@ the sets `s i` are open. Apply §1.1.
 
 This roadmap owns the predicate `UnicoherentSpace`, its equivalent form with connected sets, its
 invariance under homeomorphisms, the criterion with disjoint closed sets (§0.4), the cocycle
-criterion, unicoherence of simply connected locally path-connected spaces and of convex sets, the
+criterion with its forms for locally connected and for normal spaces and the counterexample of §1.1,
+unicoherence of simply connected locally path-connected spaces and of convex sets, the
 non-example of the circle, Eilenberg's criterion, the two lemmas on complements of preconnected sets
 (§2.1), connectedness of frontiers in unicoherent spaces and its converse, complements of open sets
 (§2.6), the two-sides lemmas (§2.4, §5.1), the Phragmén–Brouwer property with its converse, unions
@@ -677,7 +711,8 @@ no target here is stated with `HasContinuousLogOn`.
 `nonempty_frontier_iff`, `IsPreconnected.subset_of_closure_inter_subset`, `IsPreconnected.constant`,
 `Minimal`, `Directed`, `Topology.IsInducing.continuousOn_image_iff`,
 `Topology.IsOpenEmbedding.locallyConnectedSpace`, `SeparatedNhds`, `CompletelyNormalSpace`,
-`t2_separation`, `CofiniteTopology`, `Cardinal.mk_image_le`.
+`t2_separation`, `CofiniteTopology`, `Cardinal.mk_image_le`, `ContinuousConstVAdd`, `OnePoint`,
+`Filter.hyperfilter`.
 
 ### From Tau Ceti
 `TauCeti.Topology.ConnectedComponents`:
